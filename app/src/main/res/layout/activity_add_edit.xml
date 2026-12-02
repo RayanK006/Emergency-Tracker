@@ -65,14 +65,14 @@
                 android:id="@+id/saveButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/lightpink"
+                android:backgroundTint="@color/blue"
                 android:text="Save" />
 
             <Button
                 android:id="@+id/cancelButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/darkblue"
+                android:backgroundTint="@color/black"
                 android:text="Cancel" />
 
         </LinearLayout>

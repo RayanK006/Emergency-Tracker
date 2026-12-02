@@ -9,11 +9,11 @@
 
     <TextView
         android:id="@+id/textView"
-        android:layout_width="505dp"
-        android:layout_height="68dp"
-        android:layout_marginTop="16dp"
-        android:background="@color/navyblue"
-        android:padding="16dp"
+        android:layout_width="411dp"
+        android:layout_height="wrap_content"
+        android:background="@color/navy"
+        android:gravity="center"
+        android:padding="24dp"
         android:text="Services"
         android:textColor="@color/white"
         android:textSize="28sp"
@@ -41,7 +41,7 @@
             android:layout_width="0dp"
             android:layout_height="60dp"
             android:text="Back to Menu"
-            android:backgroundTint="@color/teal"
+            android:backgroundTint="@color/electric_blue"
 
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
