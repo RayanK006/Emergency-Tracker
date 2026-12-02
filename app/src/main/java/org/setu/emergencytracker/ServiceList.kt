@@ -77,4 +77,8 @@ class ServiceList(private val file: File) {
             false
         }
     }
+    fun deleteAll() {
+        services.clear()
+        save()
+    }
 }
