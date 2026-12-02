@@ -1,10 +1,41 @@
 package org.setu.emergencytracker
-import java.util.concurrent.atomic.AtomicLong
 
-class ServiceList {
+import java.util.concurrent.atomic.AtomicLong
+import java.io.File
+import com.google.gson.GsonBuilder
+import com.google.gson.reflect.TypeToken
+
+class ServiceList(private val file: File) {
 
     private val services = ArrayList<Service>()
     private val lastId = AtomicLong(0L)
+
+    private val gson = GsonBuilder()
+        .setPrettyPrinting()
+        .create()
+
+    init {
+        load()
+    }
+
+    private fun load() {
+        if (!file.exists()) return
+
+        val type = object : TypeToken<ArrayList<Service>>() {}.type
+
+        val loaded: ArrayList<Service> =
+            gson.fromJson(file.readText(), type) ?: arrayListOf()
+
+        services.clear()
+        services.addAll(loaded)
+
+        lastId.set(services.maxOfOrNull { it.id } ?: 0L)
+    }
+
+    private fun save() {
+        file.parentFile?.mkdirs()
+        file.writeText(gson.toJson(services))
+    }
 
     fun findAll(): List<Service> {
         return services
@@ -17,6 +48,7 @@ class ServiceList {
     fun create(service: Service) {
         service.id = lastId.incrementAndGet()
         services.add(service)
+        save()
     }
 
     fun update(service: Service): Boolean {
@@ -27,6 +59,7 @@ class ServiceList {
             existingService.desc = service.desc
             existingService.x = service.x
             existingService.y = service.y
+            save()
             true
         } else {
             false
@@ -38,6 +71,8 @@ class ServiceList {
 
         return if (existingService != null) {
             services.remove(existingService)
+            save()
+            true
         } else {
             false
         }
