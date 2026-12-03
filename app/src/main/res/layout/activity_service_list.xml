@@ -25,16 +25,24 @@
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/serviceRecyclerView"
-        android:layout_width="413dp"
-        android:layout_height="587dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:clipToPadding="false"
         android:paddingBottom="8dp"
-        app:layout_constraintBottom_toTopOf="@id/returnButton"
+        app:layout_constraintBottom_toTopOf="@id/deleteAllButton"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.0"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textView"
-        app:layout_constraintVertical_bias="1.0" />
+        app:layout_constraintTop_toBottomOf="@id/textView" />
+
+    <Button
+        android:id="@+id/deleteAllButton"
+        android:layout_width="0dp"
+        android:layout_height="60dp"
+        android:text="Delete All Services"
+        android:backgroundTint="#B71C1C"
+        app:layout_constraintBottom_toTopOf="@id/returnButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <Button
             android:id="@+id/returnButton"
