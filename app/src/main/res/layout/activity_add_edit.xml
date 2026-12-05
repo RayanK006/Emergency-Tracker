@@ -51,7 +51,7 @@
                 android:layout_height="54dp"
                 android:ems="10"
                 android:hint="X Coordinate"
-                android:inputType="numberDecimal" />
+                android:inputType="numberDecimal|numberSigned" />
 
             <EditText
                 android:id="@+id/yInput"
@@ -60,6 +60,14 @@
                 android:ems="10"
                 android:hint="Y Coordinate"
                 android:inputType="numberDecimal|numberSigned" />
+
+            <Button
+                android:id="@+id/buttonLoc"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/blue"
+                android:text="Select Location on Map"
+                android:textAllCaps="false" />
 
             <ImageView
                 android:id="@+id/imageViewAdd"
@@ -82,7 +90,6 @@
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/blue"
                 android:text="Save" />
-
 
             <Button
                 android:id="@+id/cancelButton"
