@@ -59,14 +59,30 @@
                 android:layout_height="56dp"
                 android:ems="10"
                 android:hint="Y Coordinate"
-                android:inputType="numberDecimal" />
+                android:inputType="numberDecimal|numberSigned" />
 
+            <ImageView
+                android:id="@+id/imageViewAdd"
+                android:layout_width="match_parent"
+                android:layout_height="180dp"
+                android:scaleType="centerCrop"
+                android:adjustViewBounds="true"
+                android:src="@android:drawable/ic_menu_gallery"
+                android:contentDescription="Service image" />
+
+            <Button
+                android:id="@+id/imagePickButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:backgroundTint="@color/blue"
+                android:text="Select Image" />
             <Button
                 android:id="@+id/saveButton"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:backgroundTint="@color/blue"
                 android:text="Save" />
+
 
             <Button
                 android:id="@+id/cancelButton"
