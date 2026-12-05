@@ -12,6 +12,7 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
+import androidx.core.content.ContextCompat
 
 class MapPickerActivity : AppCompatActivity() {
 
@@ -61,7 +62,7 @@ class MapPickerActivity : AppCompatActivity() {
             }
         }
 
-        map.overlays.add(MapEventsOverlay(receiver))
+        map.overlays.add(0, MapEventsOverlay(receiver))
 
         findViewById<Button>(
             R.id.confirmLocationButton
@@ -82,6 +83,11 @@ class MapPickerActivity : AppCompatActivity() {
 
         if (marker == null) {
             marker = Marker(map).apply {
+                icon = ContextCompat.getDrawable(
+                    this@MapPickerActivity,
+                    android.R.drawable.ic_menu_mylocation
+                )
+
                 setAnchor(
                     Marker.ANCHOR_CENTER,
                     Marker.ANCHOR_BOTTOM
@@ -92,7 +98,9 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         marker?.position = point
-        marker?.title = "Selected location"
+        marker?.title = intent.getStringExtra("title")
+            ?.takeIf { it.isNotBlank() }
+            ?: "Selected location"
 
         map.invalidate()
     }

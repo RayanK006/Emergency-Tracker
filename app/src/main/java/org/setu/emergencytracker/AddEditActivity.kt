@@ -99,7 +99,7 @@ class AddEditActivity : AppCompatActivity() {
                 intent.putExtra("latitude", latitude)
                 intent.putExtra("longitude", longitude)
             }
-
+            intent.putExtra("title", titleInput.text.toString())
             mapPicker.launch(intent)
         }
 
