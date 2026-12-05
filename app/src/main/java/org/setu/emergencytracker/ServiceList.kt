@@ -46,12 +46,14 @@ class ServiceList(private val file: File) {
     }
 
     fun create(service: Service) {
+        service.validate()
         service.id = lastId.incrementAndGet()
         services.add(service)
         save()
     }
 
     fun update(service: Service): Boolean {
+        service.validate()
         val existingService = findOne(service.id)
 
         return if (existingService != null) {
@@ -59,6 +61,7 @@ class ServiceList(private val file: File) {
             existingService.desc = service.desc
             existingService.x = service.x
             existingService.y = service.y
+            existingService.imageUri = service.imageUri
             save()
             true
         } else {

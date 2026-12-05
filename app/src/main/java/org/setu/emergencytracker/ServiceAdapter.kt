@@ -6,6 +6,8 @@ import android.view.ViewGroup
 import android.widget.Button
 import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
+import android.net.Uri
+import android.widget.ImageView
 
 class ServiceAdapter(
     private var marks: List<Service>,
@@ -15,6 +17,9 @@ class ServiceAdapter(
 
     class MarkViewHolder(itemView: View) :
         RecyclerView.ViewHolder(itemView) {
+
+        val markImage: ImageView =
+            itemView.findViewById(R.id.markImage)
 
         val mainTitle: TextView =
             itemView.findViewById(R.id.mainTitle)
@@ -54,8 +59,17 @@ class ServiceAdapter(
 
         val mark = marks[position]
 
-        holder.mainTitle.text =
-            "${mark.id}: ${mark.title}"
+        val imageUri = mark.imageUri?.let { Uri.parse(it) }
+
+        if (imageUri != null) {
+            holder.markImage.setImageURI(imageUri)
+        } else {
+            holder.markImage.setImageResource(
+                android.R.drawable.ic_menu_gallery
+            )
+        }
+
+        holder.mainTitle.text = mark.title
 
         holder.descText.text =
             mark.desc

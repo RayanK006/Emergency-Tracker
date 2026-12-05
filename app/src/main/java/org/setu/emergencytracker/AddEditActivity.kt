@@ -6,6 +6,9 @@ import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
+import android.net.Uri
+import android.widget.ImageView
+import androidx.activity.result.contract.ActivityResultContracts
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -13,6 +16,9 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var descriptionInput: EditText
     private lateinit var xInput: EditText
     private lateinit var yInput: EditText
+
+    private lateinit var imagePreview: ImageView
+    private var selectedImageUri: Uri? = null
 
     private var editingId: Long? = null
 
@@ -32,6 +38,29 @@ class AddEditActivity : AppCompatActivity() {
 
         yInput =
             findViewById(R.id.yInput)
+
+        imagePreview = findViewById(R.id.imageViewAdd)
+
+        val imagePicker =
+            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+                if (uri != null) {
+                    try {
+                        contentResolver.takePersistableUriPermission(
+                            uri,
+                            android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                        )
+                    } catch (_: SecurityException) {
+                        // Some providers may not grant persistable access.
+                    }
+
+                    selectedImageUri = uri
+                    imagePreview.setImageURI(uri)
+                }
+            }
+
+        findViewById<Button>(R.id.imagePickButton).setOnClickListener {
+            imagePicker.launch(arrayOf("image/*"))
+        }
 
         val saveButton =
             findViewById<Button>(R.id.saveButton)
@@ -81,73 +110,81 @@ class AddEditActivity : AppCompatActivity() {
         descriptionInput.setText(mark.desc)
         xInput.setText(mark.x.toString())
         yInput.setText(mark.y.toString())
+        selectedImageUri = mark.imageUri?.let { Uri.parse(it) }
+
+        if (selectedImageUri != null) {
+            imagePreview.setImageURI(selectedImageUri)
+        } else {
+            imagePreview.setImageResource(
+                android.R.drawable.ic_menu_gallery
+            )
+        }
     }
 
+
+
     private fun saveMark() {
-
-        val title =
-            titleInput.text.toString().trim()
-
-        val description =
-            descriptionInput.text.toString().trim()
+        val title = titleInput.text.toString().trim()
+        val description = descriptionInput.text.toString().trim()
 
         if (title.isEmpty()) {
             titleInput.error = "Title is required"
             return
         }
 
-        val x =
-            xInput.text.toString().toDoubleOrNull()
+        val x = xInput.text.toString().toDoubleOrNull()
 
         if (x == null) {
             xInput.error = "Enter a valid number"
             return
         }
 
-        val y =
-            yInput.text.toString().toDoubleOrNull()
+        val y = yInput.text.toString().toDoubleOrNull()
 
         if (y == null) {
             yInput.error = "Enter a valid number"
             return
         }
 
-        if (editingId == null) {
+        try {
+            if (editingId == null) {
+                val mark = Service(
+                    title = title,
+                    desc = description,
+                    x = x,
+                    y = y,
+                    imageUri = selectedImageUri?.toString()
+                )
 
-            val mark = Service(
-                title = title,
-                desc = description,
-                x = x,
-                y = y
-            )
+                AppData.services.create(mark)
 
-            AppData.services.create(mark)
+                Toast.makeText(
+                    this, "Mark created", Toast.LENGTH_SHORT
+                ).show()
 
+            } else {
+                val mark = Service(
+                    id = editingId!!,
+                    title = title,
+                    desc = description,
+                    x = x,
+                    y = y,
+                    imageUri = selectedImageUri?.toString()
+                )
+
+                AppData.services.update(mark)
+
+                Toast.makeText(
+                    this, "Mark updated", Toast.LENGTH_SHORT
+                ).show()
+            }
+
+            finish()
+
+        } catch (e: IllegalArgumentException) {
             Toast.makeText(
-                this,
-                "Mark created",
-                Toast.LENGTH_SHORT
-            ).show()
-
-        } else {
-
-            val mark = Service(
-                id = editingId!!,
-                title = title,
-                desc = description,
-                x = x,
-                y = y
-            )
-
-            AppData.services.update(mark)
-
-            Toast.makeText(
-                this,
-                "Mark updated",
-                Toast.LENGTH_SHORT
+                this, e.message, Toast.LENGTH_LONG
             ).show()
         }
-
-        finish()
     }
 }
