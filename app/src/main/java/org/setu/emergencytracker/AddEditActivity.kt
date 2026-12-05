@@ -1,3 +1,4 @@
+
 package org.setu.emergencytracker
 
 import android.os.Bundle
@@ -9,6 +10,7 @@ import androidx.appcompat.app.AppCompatActivity
 import android.net.Uri
 import android.widget.ImageView
 import androidx.activity.result.contract.ActivityResultContracts
+import android.content.Intent
 
 class AddEditActivity : AppCompatActivity() {
 
@@ -20,6 +22,9 @@ class AddEditActivity : AppCompatActivity() {
     private lateinit var imagePreview: ImageView
     private var selectedImageUri: Uri? = null
 
+    private var selectedLatitude: Double? = null
+    private var selectedLongitude: Double? = null
+
     private var editingId: Long? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -27,27 +32,22 @@ class AddEditActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_add_edit)
 
-        titleInput =
-            findViewById(R.id.titleInput)
-
-        descriptionInput =
-            findViewById(R.id.descriptionInput)
-
-        xInput =
-            findViewById(R.id.xInput)
-
-        yInput =
-            findViewById(R.id.yInput)
+        titleInput = findViewById(R.id.titleInput)
+        descriptionInput = findViewById(R.id.descriptionInput)
+        xInput = findViewById(R.id.xInput)
+        yInput = findViewById(R.id.yInput)
 
         imagePreview = findViewById(R.id.imageViewAdd)
 
         val imagePicker =
-            registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri: Uri? ->
+            registerForActivityResult(
+                ActivityResultContracts.OpenDocument()
+            ) { uri: Uri? ->
                 if (uri != null) {
                     try {
                         contentResolver.takePersistableUriPermission(
                             uri,
-                            android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
+                            Intent.FLAG_GRANT_READ_URI_PERMISSION
                         )
                     } catch (_: SecurityException) {
                         // Some providers may not grant persistable access.
@@ -62,18 +62,54 @@ class AddEditActivity : AppCompatActivity() {
             imagePicker.launch(arrayOf("image/*"))
         }
 
-        val saveButton =
-            findViewById<Button>(R.id.saveButton)
+        val mapPicker =
+            registerForActivityResult(
+                ActivityResultContracts.StartActivityForResult()
+            ) { result ->
+                if (result.resultCode == RESULT_OK) {
+                    val data = result.data
+                        ?: return@registerForActivityResult
 
-        val cancelButton =
-            findViewById<Button>(R.id.cancelButton)
+                    selectedLatitude =
+                        data.getDoubleExtra("latitude", 0.0)
 
-        editingId =
-            intent.getLongExtra("id", -1L)
-                .takeIf { it != -1L }
+                    selectedLongitude =
+                        data.getDoubleExtra("longitude", 0.0)
+
+                    selectedLatitude?.let {
+                        xInput.setText(it.toString())
+                    }
+
+                    selectedLongitude?.let {
+                        yInput.setText(it.toString())
+                    }
+                }
+            }
+
+        findViewById<Button>(R.id.buttonLoc).setOnClickListener {
+            val intent = Intent(this, MapPickerActivity::class.java)
+
+            val latitude = xInput.text.toString().toDoubleOrNull()
+            val longitude = yInput.text.toString().toDoubleOrNull()
+
+            if (latitude != null && longitude != null &&
+                latitude in -90.0..90.0 &&
+                longitude in -180.0..180.0
+            ) {
+                intent.putExtra("latitude", latitude)
+                intent.putExtra("longitude", longitude)
+            }
+
+            mapPicker.launch(intent)
+        }
+
+        val saveButton = findViewById<Button>(R.id.saveButton)
+        val cancelButton = findViewById<Button>(R.id.cancelButton)
+
+        editingId = intent.getLongExtra("id", -1L)
+            .takeIf { it != -1L }
 
         if (editingId != null) {
-
             findViewById<TextView>(R.id.formTitle)
                 .text = "Edit Mark"
 
@@ -91,11 +127,9 @@ class AddEditActivity : AppCompatActivity() {
 
     private fun loadExistingMark(id: Long) {
 
-        val mark =
-            AppData.services.findOne(id)
+        val mark = AppData.services.findOne(id)
 
         if (mark == null) {
-
             Toast.makeText(
                 this,
                 "Mark not found",
@@ -110,6 +144,7 @@ class AddEditActivity : AppCompatActivity() {
         descriptionInput.setText(mark.desc)
         xInput.setText(mark.x.toString())
         yInput.setText(mark.y.toString())
+
         selectedImageUri = mark.imageUri?.let { Uri.parse(it) }
 
         if (selectedImageUri != null) {
@@ -121,9 +156,8 @@ class AddEditActivity : AppCompatActivity() {
         }
     }
 
-
-
     private fun saveMark() {
+
         val title = titleInput.text.toString().trim()
         val description = descriptionInput.text.toString().trim()
 
