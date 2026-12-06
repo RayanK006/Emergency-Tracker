@@ -1,10 +1,9 @@
+package org.setu.emergencytracker.views
 
-package org.setu.emergencytracker
-
-import android.app.Activity
 import android.os.Bundle
 import android.widget.Button
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
 import org.osmdroid.config.Configuration
 import org.osmdroid.events.MapEventsReceiver
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
@@ -12,13 +11,15 @@ import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
 import org.osmdroid.views.overlay.MapEventsOverlay
 import org.osmdroid.views.overlay.Marker
-import androidx.core.content.ContextCompat
+import org.setu.emergencytracker.R
+import org.setu.emergencytracker.models.Service
 
 class MapPickerActivity : AppCompatActivity() {
 
     private lateinit var map: MapView
-    private var selectedPoint: GeoPoint? = null
     private var marker: Marker? = null
+
+    private lateinit var presenter: MapPickerPresenter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -36,28 +37,27 @@ class MapPickerActivity : AppCompatActivity() {
         map.setTileSource(TileSourceFactory.MAPNIK)
         map.setMultiTouchControls(true)
 
+        presenter = MapPickerPresenter(this)
+
         val lat = intent.getDoubleExtra("latitude", 52.245954)
         val lon = intent.getDoubleExtra("longitude", -7.139539)
-        val start = GeoPoint(lat, lon)
+        val title = intent.getStringExtra("title")
 
-        map.controller.setZoom(18.0)
-        map.controller.setCenter(start)
-
-        setSelectedPoint(start)
-        showExistingMarkers()
+        presenter.doLoad(lat, lon, title)
 
         val receiver = object : MapEventsReceiver {
+
             override fun singleTapConfirmedHelper(
                 point: GeoPoint
             ): Boolean {
-                setSelectedPoint(point)
+                presenter.doSelectLocation(point)
                 return true
             }
 
             override fun longPressHelper(
                 point: GeoPoint
             ): Boolean {
-                setSelectedPoint(point)
+                presenter.doSelectLocation(point)
                 return true
             }
         }
@@ -67,22 +67,20 @@ class MapPickerActivity : AppCompatActivity() {
         findViewById<Button>(
             R.id.confirmLocationButton
         ).setOnClickListener {
-            val point = selectedPoint ?: return@setOnClickListener
-
-            val result = intent
-                .putExtra("latitude", point.latitude)
-                .putExtra("longitude", point.longitude)
-
-            setResult(Activity.RESULT_OK, result)
-            finish()
+            presenter.doConfirmLocation()
         }
     }
 
-    private fun setSelectedPoint(point: GeoPoint) {
-        selectedPoint = point
+    fun centreMap(point: GeoPoint) {
+        map.controller.setZoom(18.0)
+        map.controller.setCenter(point)
+    }
+
+    fun showSelectedPoint(point: GeoPoint, title: String) {
 
         if (marker == null) {
             marker = Marker(map).apply {
+
                 icon = ContextCompat.getDrawable(
                     this@MapPickerActivity,
                     android.R.drawable.ic_menu_mylocation
@@ -98,33 +96,32 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         marker?.position = point
-        marker?.title = intent.getStringExtra("title")
-            ?.takeIf { it.isNotBlank() }
-            ?: "Selected location"
+        marker?.title = title
 
         map.invalidate()
     }
 
-    override fun onResume() {
-        super.onResume()
-        map.onResume()
+    fun returnLocation(latitude: Double, longitude: Double) {
+
+        val result = intent
+            .putExtra("latitude", latitude)
+            .putExtra("longitude", longitude)
+
+        setResult(RESULT_OK, result)
+        finish()
     }
 
-    override fun onPause() {
-        map.onPause()
-        super.onPause()
-    }
-
-    private fun showExistingMarkers() {
-        val services = AppData.services.findAll()
+    fun showExistingMarkers(services: List<Service>) {
 
         services.forEach { service ->
+
             val point = GeoPoint(
                 service.x,
                 service.y
             )
 
             val marker = Marker(map).apply {
+
                 position = point
                 title = service.title
                 snippet = service.desc
@@ -139,5 +136,15 @@ class MapPickerActivity : AppCompatActivity() {
         }
 
         map.invalidate()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        map.onResume()
+    }
+
+    override fun onPause() {
+        map.onPause()
+        super.onPause()
     }
 }

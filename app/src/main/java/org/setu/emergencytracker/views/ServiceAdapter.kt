@@ -1,4 +1,4 @@
-package org.setu.emergencytracker
+package org.setu.emergencytracker.views
 
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +8,8 @@ import android.widget.TextView
 import androidx.recyclerview.widget.RecyclerView
 import android.net.Uri
 import android.widget.ImageView
+import org.setu.emergencytracker.R
+import org.setu.emergencytracker.models.Service
 
 class ServiceAdapter(
     private var marks: List<Service>,

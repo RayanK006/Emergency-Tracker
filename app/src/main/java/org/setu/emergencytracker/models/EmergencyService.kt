@@ -1,4 +1,4 @@
-package org.setu.emergencytracker
+package org.setu.emergencytracker.models
 
 data class Service(
     var id: Long = 0L,

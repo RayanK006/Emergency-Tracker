@@ -1,5 +1,5 @@
+package org.setu.emergencytracker.views
 
-package org.setu.emergencytracker
 import android.widget.Button
 import android.net.Uri
 import android.os.Bundle
@@ -14,14 +14,18 @@ import org.osmdroid.views.overlay.Marker
 import org.osmdroid.views.overlay.CopyrightOverlay
 import org.osmdroid.util.BoundingBox
 import android.content.Intent
+import org.setu.emergencytracker.R
+import org.setu.emergencytracker.models.Service
 
 class MapListActivity : AppCompatActivity() {
 
     private lateinit var mapView: MapView
-
     private lateinit var txtTitle: TextView
     private lateinit var txtDescription: TextView
     private lateinit var imgPlace: ImageView
+    private lateinit var editButton: Button
+
+    private lateinit var presenter: MapListPresenter
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,57 +39,59 @@ class MapListActivity : AppCompatActivity() {
 
         setContentView(R.layout.activity_map_list)
 
-        // Initialise views
         mapView = findViewById(R.id.mapList)
         txtTitle = findViewById(R.id.mapTitleText)
         txtDescription = findViewById(R.id.mapDescText)
         imgPlace = findViewById(R.id.mapImageView)
+        editButton = findViewById(R.id.mapEditButton)
 
-        // Configure OpenStreetMap
         mapView.setTileSource(TileSourceFactory.MAPNIK)
         mapView.setMultiTouchControls(true)
 
-        // Show map attribution
-        mapView.overlays.add(CopyrightOverlay(this))
-
-        editButton = findViewById(R.id.mapEditButton)
+        presenter = MapListPresenter(this)
 
         editButton.setOnClickListener {
-            selectedService?.let { service ->
-                val intent = Intent(this, AddEditActivity::class.java)
-                intent.putExtra("id", service.id)
-                startActivity(intent)
-            }
+            presenter.doEdit()
         }
 
-        findViewById<Button>(R.id.mapReturnButton).setOnClickListener {
-            finish()
-        }
+        findViewById<Button>(R.id.mapReturnButton)
+            .setOnClickListener {
+                presenter.doReturn()
+            }
     }
 
-    private var selectedService: Service? = null
-    private lateinit var editButton: Button
-    private fun loadMarkers() {
+    fun resetSelection() {
+        editButton.isEnabled = false
 
-        val services = AppData.services.findAll()
+        txtTitle.text = "Select a Service"
+        txtDescription.text = "Tap a marker to view service details"
 
+        imgPlace.setImageResource(
+            android.R.drawable.ic_menu_gallery
+        )
 
-        if (services.isEmpty()) {
-            txtTitle.text = "No services available"
-            txtDescription.text = "Add an emergency service first."
+        mapView.overlays.clear()
+        mapView.overlays.add(CopyrightOverlay(this))
+    }
 
-            imgPlace.setImageResource(
-                android.R.drawable.ic_menu_gallery
-            )
+    fun showEmpty() {
+        txtTitle.text = "No services available"
+        txtDescription.text = "Add an emergency service first."
 
-            mapView.controller.setZoom(12.0)
-            mapView.controller.setCenter(
-                GeoPoint(52.245954, -7.139539)
-            )
+        imgPlace.setImageResource(
+            android.R.drawable.ic_menu_gallery
+        )
 
-            mapView.invalidate()
-            return
-        }
+        mapView.controller.setZoom(12.0)
+
+        mapView.controller.setCenter(
+            GeoPoint(52.245954, -7.139539)
+        )
+
+        mapView.invalidate()
+    }
+
+    fun showMarkers(services: List<Service>) {
 
         services.forEach { service ->
 
@@ -105,11 +111,11 @@ class MapListActivity : AppCompatActivity() {
                 Marker.ANCHOR_BOTTOM
             )
 
-            // Handle marker selection
             marker.setOnMarkerClickListener { _, _ ->
-                displayPlace(service)
+                presenter.doSelectService(service)
                 true
             }
+
             mapView.overlays.add(marker)
         }
 
@@ -133,9 +139,8 @@ class MapListActivity : AppCompatActivity() {
         mapView.invalidate()
     }
 
-    private fun displayPlace(service: Service) {
+    fun displayPlace(service: Service) {
 
-        selectedService = service
         editButton.isEnabled = true
 
         txtTitle.text = service.title
@@ -152,23 +157,17 @@ class MapListActivity : AppCompatActivity() {
         }
     }
 
+    fun openEdit(id: Long) {
+        val intent = Intent(this, AddEditActivity::class.java)
+        intent.putExtra("id", id)
+        startActivity(intent)
+    }
+
     override fun onResume() {
         super.onResume()
         mapView.onResume()
 
-        selectedService = null
-        editButton.isEnabled = false
-
-        txtTitle.text = "Select a Service"
-        txtDescription.text = "Tap a marker to view service details"
-        imgPlace.setImageResource(
-            android.R.drawable.ic_menu_gallery
-        )
-
-        mapView.overlays.clear()
-        mapView.overlays.add(CopyrightOverlay(this))
-
-        loadMarkers()
+        presenter.doLoad()
     }
 
     override fun onPause() {

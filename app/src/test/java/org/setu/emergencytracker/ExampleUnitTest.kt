@@ -3,6 +3,7 @@ package org.setu.emergencytracker
 import org.junit.Test
 
 import org.junit.Assert.*
+import org.setu.emergencytracker.models.Service
 
 /**
  * Example local unit test, which will execute on the development machine (host).

@@ -15,13 +15,13 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.EmergencyTracker">
         <activity
-            android:name=".AddEditActivity"
+            android:name=".views.AddEditActivity"
             android:exported="false" />
         <activity
-            android:name=".MapPickerActivity"
+            android:name=".views.MapPickerActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".views.MainActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -30,11 +30,11 @@
             </intent-filter>
         </activity>
         <activity
-            android:name=".ServiceListActivity"
+            android:name=".views.ServiceListActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".MapListActivity"
+            android:name=".views.MapListActivity"
             android:exported="false"
             android:label="@string/title_activity_map_list"
             android:theme="@style/Theme.EmergencyTracker"

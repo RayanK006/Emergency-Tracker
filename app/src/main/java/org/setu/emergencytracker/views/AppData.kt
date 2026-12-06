@@ -1,6 +1,7 @@
-package org.setu.emergencytracker
+package org.setu.emergencytracker.views
 
 import android.content.Context
+import org.setu.emergencytracker.models.ServiceList
 import java.io.File
 
 object AppData {
