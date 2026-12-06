@@ -1,9 +1,27 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.EmergencyTracker" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+
+    <style name="Base.Theme.EmergencyTracker"
+        parent="Theme.Material3.DayNight.NoActionBar">
     </style>
 
-    <style name="Theme.EmergencyTracker" parent="Base.Theme.EmergencyTracker" />
+    <style name="Theme.EmergencyTracker"
+        parent="Base.Theme.EmergencyTracker" />
+
+    <style name="Theme.EmergencyTracker.Splash"
+        parent="Theme.SplashScreen">
+
+        <item name="windowSplashScreenBackground">
+            #011546
+        </item>
+
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/img
+        </item>
+
+        <item name="postSplashScreenTheme">
+            @style/Theme.EmergencyTracker
+        </item>
+
+    </style>
+
 </resources>
