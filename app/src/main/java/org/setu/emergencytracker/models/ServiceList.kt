@@ -1,9 +1,9 @@
-package org.setu.emergencytracker
+package org.setu.emergencytracker.models
 
-import java.util.concurrent.atomic.AtomicLong
-import java.io.File
 import com.google.gson.GsonBuilder
 import com.google.gson.reflect.TypeToken
+import java.io.File
+import java.util.concurrent.atomic.AtomicLong
 
 class ServiceList(private val file: File) {
 
