@@ -63,6 +63,14 @@
             android:textSize="17sp" />
 
         <Button
+            android:id="@+id/viewMapButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:backgroundTint="@color/blue"
+            android:text="View Services Map"
+            android:textAllCaps="false" />
+
+        <Button
             android:id="@+id/addServicesbutton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

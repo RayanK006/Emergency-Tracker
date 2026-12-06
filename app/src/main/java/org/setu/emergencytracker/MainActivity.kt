@@ -37,5 +37,9 @@ class MainActivity : AppCompatActivity() {
             )
         }
 
+        findViewById<Button>(R.id.viewMapButton).setOnClickListener {
+            val intent = Intent(this, MapListActivity::class.java)
+            startActivity(intent)
+        }
     }
 }
