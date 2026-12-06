@@ -1,105 +1,211 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <TextView
+        android:id="@+id/formTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/navy"
+        android:gravity="center"
+        android:padding="24dp"
+        android:text="Add Service"
+        android:textColor="@color/white"
+        android:textSize="26sp"
+        android:textStyle="bold" />
 
     <ScrollView
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:orientation="vertical"
-        android:padding="32dp"
-        tools:layout_editor_absoluteX="0dp"
-        tools:layout_editor_absoluteY="68dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:padding="20dp">
 
             <TextView
-                android:id="@+id/formTitle"
                 android:layout_width="match_parent"
-                android:layout_height="46dp"
-                android:text="Add Service"
-                android:textSize="28sp"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:text="Service Details"
+                android:textColor="@color/navy"
+                android:textSize="20sp"
                 android:textStyle="bold" />
 
             <EditText
                 android:id="@+id/titleInput"
                 android:layout_width="match_parent"
-                android:layout_height="61dp"
-                android:ems="10"
-                android:hint="Title"
-                android:inputType="text" />
+                android:layout_height="56dp"
+                android:layout_marginBottom="12dp"
+                android:hint="Service Name"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/text_secondary"
+                android:inputType="textCapWords"
+                android:padding="12dp" />
 
             <EditText
                 android:id="@+id/descriptionInput"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:ems="10"
+                android:layout_marginBottom="24dp"
                 android:gravity="start|top"
-                android:hint="Description"
+                android:hint="Service Description"
+                android:textColor="@color/text_dark"
+                android:textColorHint="@color/text_secondary"
                 android:inputType="textMultiLine"
-                android:minLines="3" />
+                android:minLines="3"
+                android:padding="12dp" />
 
-            <EditText
-                android:id="@+id/xInput"
+            <View
                 android:layout_width="match_parent"
-                android:layout_height="54dp"
-                android:ems="10"
-                android:hint="X Coordinate"
-                android:inputType="numberDecimal|numberSigned" />
+                android:layout_height="1dp"
+                android:background="#DCE3EB" />
 
-            <EditText
-                android:id="@+id/yInput"
+            <TextView
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
-                android:ems="10"
-                android:hint="Y Coordinate"
-                android:inputType="numberDecimal|numberSigned" />
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="12dp"
+                android:text="Location"
+                android:textColor="@color/navy"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <EditText
+                    android:id="@+id/xInput"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:hint="Latitude"
+                    android:textColor="@color/text_dark"
+                    android:textColorHint="@color/text_secondary"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:padding="12dp" />
+
+                <EditText
+                    android:id="@+id/yInput"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:hint="Longitude"
+                    android:textColor="@color/text_dark"
+                    android:textColorHint="@color/text_secondary"
+                    android:inputType="numberDecimal|numberSigned"
+                    android:padding="12dp" />
+
+            </LinearLayout>
 
             <Button
                 android:id="@+id/buttonLoc"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="24dp"
                 android:backgroundTint="@color/blue"
                 android:text="Select Location on Map"
-                android:textAllCaps="false" />
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textAllCaps="false"
+                app:cornerRadius="14dp" />
 
-            <ImageView
-                android:id="@+id/imageViewAdd"
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#DCE3EB" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:layout_marginBottom="12dp"
+                android:text="Service Image"
+                android:textColor="@color/navy"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+            <androidx.cardview.widget.CardView
                 android:layout_width="match_parent"
                 android:layout_height="180dp"
-                android:scaleType="centerCrop"
-                android:adjustViewBounds="true"
-                android:src="@android:drawable/ic_menu_gallery"
-                android:contentDescription="Service image" />
+                app:cardCornerRadius="16dp"
+                app:cardBackgroundColor="#E7EFF8"
+                app:cardElevation="0dp">
+
+                <ImageView
+                    android:id="@+id/imageViewAdd"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:padding="12dp"
+                    android:scaleType="fitCenter"
+                    android:src="@android:drawable/ic_menu_gallery"
+                    android:contentDescription="Service image" />
+
+            </androidx.cardview.widget.CardView>
 
             <Button
                 android:id="@+id/imagePickButton"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="16dp"
                 android:backgroundTint="@color/blue"
-                android:text="Select Image" />
-            <Button
-                android:id="@+id/saveButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:backgroundTint="@color/blue"
-                android:text="Save" />
+                android:text="Select Image"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                android:textAllCaps="false"
+                app:cornerRadius="14dp" />
 
-            <Button
-                android:id="@+id/cancelButton"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:backgroundTint="@color/black"
-                android:text="Cancel" />
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/cancelButton"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="8dp"
+                    android:backgroundTint="#64748B"
+                    android:text="Cancel"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textAllCaps="false"
+                    app:cornerRadius="14dp" />
+
+                <Button
+                    android:id="@+id/saveButton"
+                    android:layout_width="0dp"
+                    android:layout_height="56dp"
+                    android:layout_weight="1"
+                    android:layout_marginStart="8dp"
+                    android:backgroundTint="@color/navy"
+                    android:text="Save Service"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:textAllCaps="false"
+                    app:cornerRadius="14dp" />
+
+            </LinearLayout>
 
         </LinearLayout>
 
     </ScrollView>
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+</LinearLayout>
